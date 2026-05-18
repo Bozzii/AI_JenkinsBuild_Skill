@@ -1,0 +1,37 @@
+# =========================================
+# Jenkins 认证配置
+# =========================================
+JENKINS_URL="http://jenkins.example.com"
+JENKINS_USER="your-jenkins-username"
+JENKINS_TOKEN="your-jenkins-token"
+
+# =========================================
+# 钉钉机器人配置
+# =========================================
+DINGTALK_WEBHOOK_URL="https://oapi.dingtalk.com/robot/send?access_token=your_token"
+DINGTALK_SECRET="your-secret"
+# 构建失败时 @ 的手机号、钉钉号和显示名称（atUserIds 优先级高于 atMobiles）
+DINGTALK_AT_MOBILES=""
+DINGTALK_AT_USERID=""
+# RC 构建成功时 @ 的手机号（提示开启审核）
+DINGTALK_RC_NOTIFY_MOBILE=""
+
+# =========================================
+# Nexus 认证配置
+# =========================================
+NEXUS_USER="your-nexus-username"
+NEXUS_PASS="your-nexus-password"
+
+# =========================================
+# 邮箱配置（发邮件用）
+# 阿里企业邮箱: smtp.example.com:465 (SSL)
+# =========================================
+EMAIL_SMTP_SERVER="smtp.example.com"
+EMAIL_SMTP_PORT="465"
+EMAIL_ADDRESS="your-email@company.com"
+EMAIL_PASSWORD="your-smtp-password"
+EMAIL_USE_SSL="true"
+# 默认收件人，多个用逗号分隔
+EMAIL_TO=""
+# 默认抄送，多个用逗号分隔
+EMAIL_CC=""

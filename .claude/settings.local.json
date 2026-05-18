@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git show-ref:*)",
+      "Bash(find . -type f -exec file {} \\\\;)",
+      "Bash(find .:*)"
+    ]
+  }
+}

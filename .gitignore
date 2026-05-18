@@ -1,0 +1,3 @@
+# 忽略真实配置（包含密码/Token），别人用 config.sh.example 自行修改
+config.sh
+__pycache__/
