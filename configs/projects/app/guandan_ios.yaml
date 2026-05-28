@@ -1,0 +1,17 @@
+schema_version: 1
+name: guandan_ios
+display_name: 掼蛋 iOS
+platform: ios
+
+jenkins:
+  job: app_guandan_ios
+
+build:
+  default_branch: master
+
+artifact:
+  extensions: [.ipa]
+  resolver: nexus_console
+
+install:
+  driver: none

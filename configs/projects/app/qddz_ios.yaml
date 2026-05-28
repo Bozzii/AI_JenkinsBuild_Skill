@@ -1,0 +1,17 @@
+schema_version: 1
+name: qddz_ios
+display_name: 四人斗地主 iOS
+platform: ios
+
+jenkins:
+  job: app_qddz_ios
+
+build:
+  default_branch: master
+
+artifact:
+  extensions: [.ipa]
+  resolver: nexus_console
+
+install:
+  driver: none

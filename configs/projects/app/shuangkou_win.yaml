@@ -1,0 +1,17 @@
+schema_version: 1
+name: shuangkou_win
+display_name: 双扣 Windows
+platform: windows
+
+jenkins:
+  job: app_shuangkou_win
+
+build:
+  default_branch: master
+
+artifact:
+  extensions: [.exe, .zip]
+  resolver: nexus_console
+
+install:
+  driver: none

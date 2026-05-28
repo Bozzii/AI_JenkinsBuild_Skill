@@ -1,0 +1,18 @@
+schema_version: 1
+name: guandan_harmony
+display_name: 掼蛋 Harmony
+platform: harmony
+
+jenkins:
+  job: app_guandan_harmony
+
+build:
+  default_branch: master
+
+artifact:
+  extensions: [.app]
+  resolver: nexus_console
+
+install:
+  driver: hdc
+  package_name: com.kaiqi.guandan

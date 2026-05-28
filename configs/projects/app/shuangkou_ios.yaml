@@ -1,0 +1,17 @@
+schema_version: 1
+name: shuangkou_ios
+display_name: 双扣 iOS
+platform: ios
+
+jenkins:
+  job: app_shuangkou_ios
+
+build:
+  default_branch: master
+
+artifact:
+  extensions: [.ipa]
+  resolver: nexus_console
+
+install:
+  driver: none

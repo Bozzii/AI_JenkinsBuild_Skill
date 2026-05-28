@@ -1,0 +1,17 @@
+schema_version: 1
+name: guandan_win
+display_name: 掼蛋 Windows
+platform: windows
+
+jenkins:
+  job: app_guandan_win
+
+build:
+  default_branch: master
+
+artifact:
+  extensions: [.exe, .zip]
+  resolver: nexus_console
+
+install:
+  driver: none

@@ -1,0 +1,17 @@
+schema_version: 1
+name: shengji_win
+display_name: 升级 Windows
+platform: windows
+
+jenkins:
+  job: app_shengji_win
+
+build:
+  default_branch: master
+
+artifact:
+  extensions: [.exe, .zip]
+  resolver: nexus_console
+
+install:
+  driver: none
