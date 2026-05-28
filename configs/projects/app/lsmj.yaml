@@ -18,3 +18,5 @@ artifact:
 install:
   driver: adb
   package_name: com.kaiqi.lsmj
+aliases:
+- 立四麻将-android

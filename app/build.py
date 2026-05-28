@@ -22,38 +22,12 @@ INSTALL_EXE = os.path.join(SCRIPT_DIR, 'tools', 'APK安装_卸载旧版本.exe')
 # Jenkins 项目映射（来自 build.sh）
 # =========================================
 PROJECT_MAP = {
-    "双扣": "app_shuangkou_android", "双扣-android": "app_shuangkou_android", "双扣-ios": "app_shuangkou_ios", "双扣-win": "app_shuangkou_win",
-    "升级": "app_shengji_android", "升级-android": "app_shengji_android", "升级-ios": "app_shengji_ios", "升级-win": "app_shengji_win",
-    "双升": "app_shuangsheng_android", "双升-android": "app_shuangsheng_android", "双升-ios": "app_shuangsheng_ios",
-    "掼蛋": "app_guandan_android", "掼蛋-android": "app_guandan_android", "掼蛋-ios": "app_guandan_ios", "掼蛋-harmony": "app_guandan_harmony", "掼蛋-win": "app_guandan_win", "掼蛋海外-android": "app_guandan_overseas_android",
-    "black7": "app_black7_android", "black7-android": "app_black7_android", "black7-ios": "app_black7_ios",
-    "斗地主": "app_ddz_android", "斗地主-android": "app_ddz_android",
-    "干瞪眼": "app_gdy_android", "干瞪眼-android": "app_gdy_android",
-    "扣点麻将": "app_kdmj_android", "扣点麻将-android": "app_kdmj_android",
-    "立四麻将": "app_lsmj_android", "立四麻将-android": "app_lsmj_android",
-    "四人斗地主": "app_qddz_android", "四人斗地主-android": "app_qddz_android", "四人斗地主-ios": "app_qddz_ios",
-    "清墩": "app_qingdun_android", "清墩-android": "app_qingdun_android",
-    "驻马店3v1": "app_zhumadian3v1_android", "驻马店3v1-android": "app_zhumadian3v1_android",
-    "癞子双扣": "app_shuangkoulaizi_android", "癞子双扣-android": "app_shuangkoulaizi_android",
     "dev-builder": "dev-builder", "devbuilder": "dev-builder",
     "双扣-cocos": "双扣（CocosCreator3.x移动端）",
     "癞子双扣-cocos": "癞子双扣（CocosCreator3.x移动端）",
 }
 
 PROJECT_DISPLAY = {
-    "双扣": "双扣 Android", "双扣-android": "双扣 Android", "双扣-ios": "双扣 iOS", "双扣-win": "双扣 Windows",
-    "升级": "升级 Android", "升级-android": "升级 Android", "升级-ios": "升级 iOS", "升级-win": "升级 Windows",
-    "双升": "双升 Android", "双升-android": "双升 Android", "双升-ios": "双升 iOS",
-    "掼蛋": "掼蛋 Android", "掼蛋-android": "掼蛋 Android", "掼蛋-ios": "掼蛋 iOS", "掼蛋-harmony": "掼蛋 Harmony", "掼蛋-win": "掼蛋 Windows", "掼蛋海外-android": "掼蛋海外 Android",
-    "black7": "Black7 Android", "black7-android": "Black7 Android", "black7-ios": "Black7 iOS",
-    "斗地主": "斗地主 Android", "斗地主-android": "斗地主 Android",
-    "干瞪眼": "干瞪眼 Android", "干瞪眼-android": "干瞪眼 Android",
-    "扣点麻将": "扣点麻将 Android", "扣点麻将-android": "扣点麻将 Android",
-    "立四麻将": "立四麻将 Android", "立四麻将-android": "立四麻将 Android",
-    "四人斗地主": "四人斗地主 Android", "四人斗地主-android": "四人斗地主 Android", "四人斗地主-ios": "四人斗地主 iOS",
-    "清墩": "清墩 Android", "清墩-android": "清墩 Android",
-    "驻马店3v1": "驻马店3v1 Android", "驻马店3v1-android": "驻马店3v1 Android",
-    "癞子双扣": "癞子双扣 Android", "癞子双扣-android": "癞子双扣 Android",
     "dev-builder": "dev-builder", "devbuilder": "dev-builder",
     "双扣-cocos": "双扣 CocosCreator3.x", "癞子双扣-cocos": "癞子双扣 CocosCreator3.x",
 }

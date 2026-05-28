@@ -15,3 +15,5 @@ artifact:
 
 install:
   driver: none
+aliases:
+- 升级-ios

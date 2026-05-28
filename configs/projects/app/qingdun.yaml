@@ -18,3 +18,5 @@ artifact:
 install:
   driver: adb
   package_name: com.kaiqi.qingdun
+aliases:
+- 清墩-android

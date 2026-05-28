@@ -16,3 +16,5 @@ artifact:
 install:
   driver: hdc
   package_name: com.kaiqi.guandan
+aliases:
+- 掼蛋-harmony

@@ -18,3 +18,5 @@ artifact:
 install:
   driver: adb
   package_name: com.kaiqi.qddz
+aliases:
+- 四人斗地主-android

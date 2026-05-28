@@ -58,6 +58,7 @@ class ProjectConfig:
     install: InstallConfig = field(default_factory=InstallConfig)
     presets: dict[str, PresetConfig] = field(default_factory=dict)
     depends_on: list[dict] = field(default_factory=list)
+    aliases: list[str] = field(default_factory=list)
 
     @property
     def job(self) -> str:

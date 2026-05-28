@@ -18,3 +18,5 @@ artifact:
 install:
   driver: adb
   package_name: com.kaiqi.zhumadian3v1
+aliases:
+- 驻马店3v1-android

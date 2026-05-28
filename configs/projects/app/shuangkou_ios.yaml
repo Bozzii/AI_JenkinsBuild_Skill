@@ -15,3 +15,5 @@ artifact:
 
 install:
   driver: none
+aliases:
+- 双扣-ios

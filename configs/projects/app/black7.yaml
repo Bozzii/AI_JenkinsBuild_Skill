@@ -18,3 +18,5 @@ artifact:
 install:
   driver: adb
   package_name: com.kaiqi.black7
+aliases:
+- black7-android

@@ -33,12 +33,14 @@ class ConfigLoader:
         if yaml_path:
             return self._load_file(yaml_path)
 
-        # 2) 遍历所有 YAML，匹配 display_name
+        # 2) 遍历所有 YAML，匹配 display_name / name / aliases
         for fpath in self._iter_yaml_files():
             try:
                 with open(fpath, 'r', encoding='utf-8') as f:
                     raw = yaml.safe_load(f) or {}
                 if raw.get('display_name') == name or raw.get('name') == name:
+                    return self._load_file(fpath)
+                if name in (raw.get('aliases') or []):
                     return self._load_file(fpath)
             except Exception:
                 continue
@@ -126,4 +128,5 @@ class ConfigLoader:
             ),
             presets=presets,
             depends_on=raw.get('depends_on', []),
+            aliases=raw.get('aliases', []),
         )
