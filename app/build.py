@@ -14,7 +14,6 @@ from common import (
     prompt_branch, parse_failure_reason, format_duration, format_seconds,
     resolve_job_info, build_jenkins_url, build_dingtalk_footer,
     poll_build, get_console_tail, extract_download_url,
-    get_project_config
 )
 
 INSTALL_EXE = os.path.join(SCRIPT_DIR, 'tools', 'APK安装_卸载旧版本.exe')
@@ -146,12 +145,7 @@ PLATFORM_KEYWORDS = {
 
 def resolve_project(name):
     """智能匹配项目名，支持空格/连字符/大小写混合/中文别名"""
-    # 0) 优先从 YAML 配置加载
-    pinfo = get_project_config('app', name)
-    if pinfo:
-        return pinfo.get('job', name)
-
-    # 1) 先查中文别名（向后兼容）
+    # 先查中文别名（向后兼容）
     if name in PROJECT_ALIAS:
         return PROJECT_ALIAS[name]
     # 2) 精确匹配

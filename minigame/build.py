@@ -13,7 +13,6 @@ from common import (
     prompt_branch, format_duration, format_seconds,
     resolve_job_info, build_jenkins_url, build_dingtalk_footer,
     poll_build, get_console_tail, extract_download_url,
-    get_project_config
 )
 
 # =========================================
@@ -138,13 +137,6 @@ def main():
         display = yaml_project.display_name
     except Exception:
         pass  # YAML 未找到，回退
-
-    # 回退到旧 YAML 配置
-    if not job:
-        pinfo = get_project_config('minigame', project_name)
-        if pinfo:
-            job = pinfo.get('job')
-            display = pinfo.get('display', project_name)
 
     # 回退到硬编码映射
     if not job:

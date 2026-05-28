@@ -14,7 +14,6 @@ from common import (
     prompt_branch, parse_failure_reason, format_duration, format_seconds,
     resolve_job_info, build_jenkins_url, build_dingtalk_footer,
     poll_build, get_console_tail, extract_download_url,
-    get_project_config
 )
 
 # =========================================
@@ -256,14 +255,6 @@ def main():
             app_job = yaml_project.depends_on[0].get('job')
     except Exception:
         pass  # YAML 未找到，回退
-
-    # 回退到旧 YAML 配置
-    if not job:
-        pinfo = get_project_config('cocos3xapp', project_name)
-        if pinfo:
-            job = pinfo.get('job')
-            display = pinfo.get('display', project_name)
-            app_job = pinfo.get('app_job')
 
     # 回退到硬编码映射
     if not job:
