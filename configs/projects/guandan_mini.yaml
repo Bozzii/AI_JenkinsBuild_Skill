@@ -1,0 +1,29 @@
+schema_version: 1
+name: guandan_mini
+display_name: 掼蛋小游戏
+platform: minigame
+
+jenkins:
+  job: guandan-mini
+
+build:
+  parameters:
+    platform:
+      type: choice
+      values: [web, weixinmini, qqmini, alipaymini, xiaomimini, oppomini, chinagamesh5, qqgame, diantao, 360h5, jdh5, iqiyih5, huaweimini, clickjoysh5, ai7gameh5, jhyh5, dxmh5, iqiyiweb, jdmini, honormini]
+      default: web
+    tree:
+      type: choice
+      values: [guandanH5.v2, guandan.h5, guandanh5.v5]
+      default: guandanH5.v2
+    stage:
+      type: choice
+      values: [prod, test]
+      default: prod
+
+artifact:
+  extensions: [.zip]
+  resolver: nexus_console
+
+install:
+  driver: none

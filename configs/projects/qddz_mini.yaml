@@ -1,0 +1,25 @@
+schema_version: 1
+name: qddz_mini
+display_name: 四人斗地主小游戏
+platform: minigame
+
+jenkins:
+  job: qddz-mini
+
+build:
+  parameters:
+    platform:
+      type: choice
+      values: [web, weixinmini]
+      default: web
+    stage:
+      type: choice
+      values: [prod, test]
+      default: prod
+
+artifact:
+  extensions: [.zip]
+  resolver: nexus_console
+
+install:
+  driver: none

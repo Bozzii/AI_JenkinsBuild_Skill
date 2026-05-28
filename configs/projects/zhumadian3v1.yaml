@@ -1,0 +1,20 @@
+schema_version: 1
+name: zhumadian3v1
+display_name: 驻马店3v1
+platform: android
+
+jenkins:
+  job: app_zhumadian3v1_android
+
+build:
+  channels: [Official, Oppo, Huawei, Honor, Vivo, Xiaomi, Meizu, Txysdk, Qh360, Nubia, Aligame, Bdgamesinglebddk, Bdgamesinglebdzs]
+  tags: [Beta, RC]
+  spms: [9.106520, 9.14472]
+
+artifact:
+  extensions: [.apk]
+  resolver: nexus_console
+
+install:
+  driver: adb
+  package_name: com.kaiqi.zhumadian3v1

@@ -1,0 +1,20 @@
+schema_version: 1
+name: black7
+display_name: 黑七
+platform: android
+
+jenkins:
+  job: app_black7_android
+
+build:
+  channels: [Official, Oppo, Huawei, Honor, Vivo, Xiaomi, Meizu, Txysdk, Qh360, Nubia, Aligame, Bdgamesinglebddk, Bdgamesinglebdzs]
+  tags: [Beta, RC]
+  spms: [9.106520, 9.14472]
+
+artifact:
+  extensions: [.apk]
+  resolver: nexus_console
+
+install:
+  driver: adb
+  package_name: com.kaiqi.black7

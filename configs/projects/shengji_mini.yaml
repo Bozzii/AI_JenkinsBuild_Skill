@@ -1,0 +1,25 @@
+schema_version: 1
+name: shengji_mini
+display_name: 升级小游戏
+platform: minigame
+
+jenkins:
+  job: shengji-mini
+
+build:
+  parameters:
+    platform:
+      type: choice
+      values: [web, weixinmini]
+      default: web
+    stage:
+      type: choice
+      values: [prod, test]
+      default: prod
+
+artifact:
+  extensions: [.zip]
+  resolver: nexus_console
+
+install:
+  driver: none

@@ -1,0 +1,21 @@
+schema_version: 1
+name: shuangkoulaizi_cocos
+display_name: 重构版癞子双扣
+platform: cocos3xapp
+
+jenkins:
+  job: 癞子双扣(资源与脚本)
+
+build:
+  default_branch: dev
+
+artifact:
+  extensions: [.zip]
+  resolver: nexus_console
+
+install:
+  driver: none
+
+depends_on:
+  - job: 癞子双扣（CocosCreator3.x移动端）
+    display: 癞子双扣 CocosCreator

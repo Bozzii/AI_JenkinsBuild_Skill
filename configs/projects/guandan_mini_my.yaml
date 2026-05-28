@@ -1,0 +1,25 @@
+schema_version: 1
+name: guandan_mini_my
+display_name: 掼蛋小游戏-蚂蚁庄园
+platform: minigame
+
+jenkins:
+  job: guandan-mini-my
+
+build:
+  parameters:
+    platform:
+      type: choice
+      values: [web, weixinmini]
+      default: web
+    stage:
+      type: choice
+      values: [prod, test]
+      default: prod
+
+artifact:
+  extensions: [.zip]
+  resolver: nexus_console
+
+install:
+  driver: none
