@@ -28,16 +28,13 @@ class ConfigLoader:
         if not os.path.isdir(self.config_dir):
             raise ProjectNotFoundError(name, [self.config_dir])
 
-        # 1) 精确匹配文件名
+        # 1) 精确匹配文件名（递归搜索子目录）
         yaml_path = self._find_exact(name)
         if yaml_path:
             return self._load_file(yaml_path)
 
         # 2) 遍历所有 YAML，匹配 display_name
-        for fname in sorted(os.listdir(self.config_dir)):
-            if not fname.endswith(('.yaml', '.yml')):
-                continue
-            fpath = os.path.join(self.config_dir, fname)
+        for fpath in self._iter_yaml_files():
             try:
                 with open(fpath, 'r', encoding='utf-8') as f:
                     raw = yaml.safe_load(f) or {}
@@ -54,12 +51,11 @@ class ConfigLoader:
         if not os.path.isdir(self.config_dir):
             return []
         configs = []
-        for fname in sorted(os.listdir(self.config_dir)):
-            if fname.endswith(('.yaml', '.yml')):
-                try:
-                    configs.append(self._load_file(os.path.join(self.config_dir, fname)))
-                except ConfigValidationError:
-                    pass
+        for fpath in self._iter_yaml_files():
+            try:
+                configs.append(self._load_file(fpath))
+            except ConfigValidationError:
+                pass
         return configs
 
     def list_projects(self) -> list[str]:
@@ -68,11 +64,18 @@ class ConfigLoader:
         return [c.display_name for c in configs]
 
     def _find_exact(self, name: str) -> str | None:
-        for ext in ('.yaml', '.yml'):
-            fpath = os.path.join(self.config_dir, name + ext)
-            if os.path.exists(fpath):
+        for fpath in self._iter_yaml_files():
+            base = os.path.splitext(os.path.basename(fpath))[0]
+            if base == name:
                 return fpath
         return None
+
+    def _iter_yaml_files(self):
+        """递归遍历 config_dir 下所有 .yaml/.yml 文件"""
+        for root, _dirs, files in os.walk(self.config_dir):
+            for fname in sorted(files):
+                if fname.endswith(('.yaml', '.yml')):
+                    yield os.path.join(root, fname)
 
     def _load_file(self, filepath: str) -> ProjectConfig:
         with open(filepath, 'r', encoding='utf-8') as f:
