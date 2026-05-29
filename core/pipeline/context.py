@@ -10,6 +10,7 @@ from typing import Any, Optional
 from core.types.enums import (
     RuntimeState, BuildResult, InstallResult, BuildFailureType,
 )
+from core.runtime.timeline import TimelineEvent
 
 
 @dataclass
@@ -66,15 +67,6 @@ class NotifyData:
     title: str = ""
     text: str = ""
     sent: bool = False
-
-
-@dataclass
-class TimelineEvent:
-    stage: str
-    status: str
-    timestamp: float = field(default_factory=time.time)
-    detail: str = ""
-    duration: float = 0.0
 
 
 class BuildContext:
