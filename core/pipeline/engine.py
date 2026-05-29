@@ -3,6 +3,7 @@ from core.types.enums import (
     RuntimeState, FailureSeverity, StageExecutionPolicy, BuildFailureType,
 )
 from core.pipeline.stages.base import FailureDecision
+from core.pipeline.guard import WriteGuardProxy
 
 
 class BuildPipeline:
@@ -25,7 +26,10 @@ class BuildPipeline:
 
             ctx.add_timeline(stage.name, "started")
             try:
-                ctx = stage.run(ctx)
+                proxy = WriteGuardProxy(ctx, stage.writes)
+                result = stage.run(proxy)
+                if result is not proxy:
+                    ctx = result
                 ctx.add_timeline(stage.name, "ok")
             except Exception as e:
                 decision = self._handle_failure(stage, ctx, e)
