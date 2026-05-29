@@ -69,6 +69,8 @@ class BuildPipeline:
             return BuildFailureType.NETWORK_TIMEOUT
         if "trigger" in msg:
             return BuildFailureType.TRIGGER_FAILED
+        if "download" in msg:
+            return BuildFailureType.DOWNLOAD_FAILED
         if "install" in msg:
             return BuildFailureType.INSTALL_FAILED
         if "changelog" in msg:
