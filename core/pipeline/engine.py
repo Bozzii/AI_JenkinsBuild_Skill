@@ -1,0 +1,74 @@
+"""BuildPipeline —— Stage 调度引擎。"""
+from core.types.enums import (
+    RuntimeState, FailureSeverity, StageExecutionPolicy, BuildFailureType,
+)
+from core.pipeline.stages.base import FailureDecision
+
+
+class BuildPipeline:
+    """按序执行 Stage 列表。
+
+    调度逻辑：
+    - should_run: 只依赖 preconditions (Data Dependency)，不依赖 RuntimeState
+    - handle_failure: Failure Enrichment + Runtime Transition → 返回 FailureDecision
+    - Pipeline 只消费 FailureDecision
+    """
+
+    def __init__(self, stages):
+        self.stages = stages
+
+    def run(self, ctx):
+        for stage in self.stages:
+            if not self._should_run(stage, ctx):
+                ctx.add_timeline(stage.name, "skipped")
+                continue
+
+            ctx.add_timeline(stage.name, "started")
+            try:
+                ctx = stage.run(ctx)
+                ctx.add_timeline(stage.name, "ok")
+            except Exception as e:
+                decision = self._handle_failure(stage, ctx, e)
+                ctx.runtime.state = decision.state
+                ctx.add_timeline(
+                    stage.name, "failed",
+                    detail=ctx.failure.type.value.code if ctx.failure.type else str(e),
+                )
+                if not decision.should_continue:
+                    break
+        return ctx
+
+    def _should_run(self, stage, ctx) -> bool:
+        return stage.check_preconditions(ctx)
+
+    def _handle_failure(self, stage, ctx, error) -> FailureDecision:
+        failure = self._classify(error)
+        ctx.failure.type = failure
+
+        meta = failure.value
+        return FailureDecision(
+            state=(
+                RuntimeState.FAILED if meta.severity == FailureSeverity.CRITICAL
+                else RuntimeState.DEGRADED if meta.severity == FailureSeverity.ERROR
+                else RuntimeState.HEALTHY
+            ),
+            should_continue=(
+                meta.execution_policy != StageExecutionPolicy.STOP_PIPELINE
+            ),
+            should_retry=meta.retryable,
+            should_notify=True,
+        )
+
+    def _classify(self, error) -> BuildFailureType:
+        msg = str(error).lower()
+        if "timeout" in msg or "timed out" in msg:
+            return BuildFailureType.NETWORK_TIMEOUT
+        if "not found" in msg or "missing" in msg:
+            return BuildFailureType.ARTIFACT_NOT_FOUND
+        if "trigger" in msg:
+            return BuildFailureType.TRIGGER_FAILED
+        if "install" in msg:
+            return BuildFailureType.INSTALL_FAILED
+        if "changelog" in msg:
+            return BuildFailureType.CHANGELOG_EMPTY
+        return BuildFailureType.UNKNOWN
