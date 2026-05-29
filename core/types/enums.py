@@ -33,18 +33,15 @@ class NotificationEvent(Enum):
     RC_RELEASE = "rc_release"
 
 
-class StageFailurePolicy(Enum):
-    """Stage 调度策略。已下沉到 FailureMeta，Stage 自身不再声明。"""
-    STOP_PIPELINE = "stop"
-    CONTINUE_PIPELINE = "continue"
-    ALWAYS_RUN = "always_run"
-
-
 class StageExecutionPolicy(Enum):
-    """Stage 调度策略别名——语义与 StageFailurePolicy 相同，新代码使用此名。"""
+    """Stage 调度策略——已下沉到 FailureMeta，Stage 自身不再声明。"""
     STOP_PIPELINE = "stop"
     CONTINUE_PIPELINE = "continue"
     ALWAYS_RUN = "always_run"
+
+
+# 向后兼容别名
+StageFailurePolicy = StageExecutionPolicy
 
 
 class FailureSeverity(Enum):

@@ -33,6 +33,7 @@ class RuntimeContext:
 
     def start_stage(self, stage: str):
         self._stage_start[stage] = time.time()
+        self.timeline.append(TimelineEvent(stage=stage, status="started"))
 
     def end_stage(self, stage: str, status: str, detail: str = ""):
         start = self._stage_start.pop(stage, time.time())
