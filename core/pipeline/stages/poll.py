@@ -25,7 +25,7 @@ class PollStage(Stage):
         from common import poll_build, format_duration
 
         result_str, info = poll_build(
-            ctx.build.info.get("_job") or ctx.request.job,
+            ctx.request.job,
             ctx.request.branch,
             ctx.build.build_num,
             is_multibranch=ctx.build.is_multibranch,
