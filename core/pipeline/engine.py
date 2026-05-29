@@ -63,12 +63,12 @@ class BuildPipeline:
         msg = str(error).lower()
         if "timeout" in msg or "timed out" in msg:
             return BuildFailureType.NETWORK_TIMEOUT
-        if "not found" in msg or "missing" in msg:
-            return BuildFailureType.ARTIFACT_NOT_FOUND
         if "trigger" in msg:
             return BuildFailureType.TRIGGER_FAILED
         if "install" in msg:
             return BuildFailureType.INSTALL_FAILED
         if "changelog" in msg:
             return BuildFailureType.CHANGELOG_EMPTY
+        if "not found" in msg or "missing" in msg:
+            return BuildFailureType.ARTIFACT_NOT_FOUND
         return BuildFailureType.UNKNOWN

@@ -1,8 +1,7 @@
 """Stage 基类——所有 Pipeline Stage 的抽象接口。"""
 from dataclasses import dataclass
-from typing import Callable
 
-from core.types.enums import RuntimeState, BuildFailureType, FailureSeverity
+from core.types.enums import RuntimeState
 
 
 class Stage:
