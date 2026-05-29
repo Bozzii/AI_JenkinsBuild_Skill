@@ -28,7 +28,7 @@ class BuildPipeline:
             try:
                 proxy = WriteGuardProxy(ctx, stage.writes)
                 result = stage.run(proxy)
-                if result is not proxy:
+                if result is not None and result is not proxy:
                     ctx = result
                 ctx.add_timeline(stage.name, "ok")
             except Exception as e:
